@@ -69,29 +69,39 @@ char	*my_substr(const char *str, size_t start, size_t len)
 	return (alloc);
 }
 
+char	*my_strcpy(char *dest, const char *src)
+{
+	size_t	i;
+
+	i = 0;
+	if (src == NULL)
+		return (dest);
+	while (src[i] != '\0')
+	{
+		dest[i] = src[i];
+		i++;
+	}
+	dest[i] = src[i];
+	return (dest);
+}
+
 char	*my_strjoin(char *s1, const char *s2)
 {
 	char	*alloc;
-	int		len1;
-	int		len2;
+	size_t	len1;
+	size_t	len2;
 
-	len2 = 0;
-	len1 = 0;
+	len2 = my_strlen(s2);
+	len1 = my_strlen(s1);
 	alloc = malloc((len1 + len2 + 1) * sizeof(char));
 	if (alloc == NULL)
 	{
-		return (NULL);
 		free(s1);
+		return (NULL);
 	}
-	while (s1[len1] != '\0')
-		len1++;
-	while (s2[len2] != '\0')
-	{
-		s1[len1] = s2[len2];
-		len2++;
-		len1++;
-	}
-	s1[len1 + len2] = '\0';
+	my_strcpy(alloc, s1);
+	my_strcpy(alloc + len1, s2);
+	alloc[len1 + len2] = '\0';
 	free(s1);
-	return (s1);
+	return (alloc);
 }

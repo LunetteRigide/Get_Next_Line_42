@@ -23,6 +23,8 @@
 size_t	my_strlen(const char *str);
 char	*my_strchr(const char *str, int c);
 char	*my_substr(char const *str, size_t start, size_t len);
+char	*my_strcpy(char *dest, const char *src);
+char	*my_strjoin(char *s1, const char *s2);
 
 char	*get_next_line(int fd);
 
