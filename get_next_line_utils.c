@@ -68,3 +68,30 @@ char	*my_substr(const char *str, size_t start, size_t len)
 	alloc[len] = '\0';
 	return (alloc);
 }
+
+char	*my_strjoin(char *s1, const char *s2)
+{
+	char	*alloc;
+	int		len1;
+	int		len2;
+
+	len2 = 0;
+	len1 = 0;
+	alloc = malloc((len1 + len2 + 1) * sizeof(char));
+	if (alloc == NULL)
+	{
+		return (NULL);
+		free(s1);
+	}
+	while (s1[len1] != '\0')
+		len1++;
+	while (s2[len2] != '\0')
+	{
+		s1[len1] = s2[len2];
+		len2++;
+		len1++;
+	}
+	s1[len1 + len2] = '\0';
+	free(s1);
+	return (s1);
+}
