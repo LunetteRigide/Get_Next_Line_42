@@ -29,9 +29,12 @@ global variables are forbidden.
 
 ```
 .
-├── get_next_line.c         # get_next_line and its static helper functions
-├── get_next_line_utils.c   # string helper functions
-├── get_next_line.h         # prototypes and default BUFFER_SIZE
+├── get_next_line.c         			# get_next_line and its static helper functions
+├── get_next_line_utils.c   			# string helper functions
+├── get_next_line.h         			# prototypes and default BUFFER_SIZE
+├── get_next_line_bonus.c				# get_next_line and its static helper functions
+├── get_next_line_utils_bonus.c			# string helper functions for bonus
+├── get_next_line_bonus.h				# prototypes and default BUFFER_SIZE and FD_LIMIT for bonus
 └── README.md
 ```
 
@@ -162,6 +165,18 @@ stored, and search for the newline only in the bytes just read.
   so a call after the end of the file does not use a dangling pointer.
 - **No libft**: the subject forbids it, so the string helpers are written in
   `get_next_line_utils.c` under the `my_` prefix.
+
+## Bonus
+
+`get_next_line_bonus.c`, `get_next_line_utils_bonus.c` and
+`get_next_line_bonus.h` handle several file descriptors at once with a single
+static variable: an array of `FD_LIMIT` (1024) pointers holding one rest per
+file descriptor, indexed by `fd`. Calls on different descriptors can be
+interleaved without losing the reading state of any of them. The helper
+functions are identical to the mandatory part.
+
+Known limit: a descriptor greater than or equal to `FD_LIMIT` returns `NULL`,
+because the array has a fixed size.
 
 ## Resources
 
